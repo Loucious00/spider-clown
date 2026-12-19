@@ -1,0 +1,25 @@
+# Blueprint Render : « New + » ▸ « Blueprint » ▸ choisis ton dépôt GitHub. Render te demande les 2 valeurs secrètes.
+services:
+  - type: web
+    name: spider-clown
+    runtime: docker
+    dockerfilePath: ./Dockerfile.web
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      # Mot de passe de l'espace admin (8 caractères minimum) — saisi par toi sur Render, jamais dans le code
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Adresse de ta base MongoDB Atlas (mongodb+srv://…) — saisie par toi sur Render
+      - key: MONGODB_URI
+        sync: false
+      # Clé générée automatiquement par Render : NE LA CHANGE JAMAIS (elle chiffre les sessions sauvegardées)
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_NAME
+        value: YOANN
+      # Nombre de numéros liés en même temps (1 place est réservée au propriétaire). 2 = adapté au plan gratuit (512 Mo)
+      - key: MAX_SESSIONS
+        value: "2"

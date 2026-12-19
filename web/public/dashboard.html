@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon tableau de bord — SPIDER THE CLOWN</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08060D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav" id="nav"></header>
+<main id="main">
+  <section class="page-head">
+    <div class="bg bg--moon" data-photo="moon-secondary" data-eager></div>
+    <div class="container">
+      <span class="eyebrow">Tableau de bord</span>
+      <h1>Ton Spider, en direct</h1>
+      <div id="dash-head"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="dash" id="dash" aria-live="polite"><div class="glass stat"><div class="label">Chargement</div><div class="value">…</div></div></div>
+      <div class="glass card" id="howto">
+        <h3>Comment l’utiliser ?</h3>
+        <p>Dans WhatsApp, ouvre ta discussion avec toi-même (« Toi-même ») et envoie <code>.menu</code>. Les autres personnes ne reçoivent aucune réponse tant que tu n’as pas ouvert le bot au public (mode « discret » par défaut).</p>
+        <div class="row-btns">
+          <a class="btn btn--primary" href="/commandes">Ouvrir les commandes</a>
+          <button class="btn btn--danger" id="logout" type="button">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

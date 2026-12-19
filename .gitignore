@@ -1,0 +1,13 @@
+node_modules
+session
+data/db.json
+data/db.json.bak
+data/msgstore.json
+data/planifies
+data/.stop
+data/.alive
+logs
+.env
+_scratch
+web-data
+web/dev

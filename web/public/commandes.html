@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commandes — SPIDER THE CLOWN</title>
+<meta name="description" content="Toutes les commandes réelles du bot SPIDER THE CLOWN, par catégorie, avec permissions et exemples d’utilisation.">
+<meta name="theme-color" content="#08060D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav" id="nav"></header>
+<main id="main">
+  <section class="page-head">
+    <div class="bg bg--forest" data-photo="forest-fog" data-eager></div>
+    <div class="container">
+      <span class="eyebrow">Commandes</span>
+      <h1>Tout ce que Spider sait faire</h1>
+      <p class="lead" id="intro">Chargement de la liste des commandes…</p>
+    </div>
+  </section>
+  <div class="cmd-tools">
+    <div class="container">
+      <label class="sr-only" for="q">Rechercher une commande</label>
+      <input id="q" type="search" placeholder="Rechercher une commande, un alias, un mot…" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+      <p class="hint" id="count" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="container" id="list"></div>
+</main>
+<footer class="footer" id="footer"></footer>
+<script type="module" src="/js/commands.js"></script>
+</body>
+</html>

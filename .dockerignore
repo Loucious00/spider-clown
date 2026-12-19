@@ -1,0 +1,10 @@
+node_modules
+session
+data
+logs
+.env
+.git
+_scratch
+*.zip
+web-data
+web/dev

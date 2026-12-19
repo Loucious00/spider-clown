@@ -1,0 +1,3 @@
+Poppins (Bold, Medium) — Copyright The Poppins Project Authors.
+Licence : SIL Open Font License 1.1 — https://openfontlicense.org
+Ces polices servent au rendu du texte dans les images (légendes, mèmes, bannières).

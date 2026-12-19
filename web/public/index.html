@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIDER THE CLOWN — Site officiel de connexion</title>
+<meta name="description" content="Connecte SPIDER THE CLOWN à ton WhatsApp par QR code ou code de jumelage. Created & Owned by YOANN.">
+<meta name="theme-color" content="#08060D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav" id="nav"></header>
+<noscript><p class="center">Ce site a besoin de JavaScript pour la navigation et la connexion WhatsApp.</p></noscript>
+<main id="main">
+
+<section class="section hero" id="accueil">
+  <div class="bg bg--hero" data-photo="hero" data-eager></div>
+  <div class="container">
+    <span class="eyebrow">Official Connection Website</span>
+    <h1>SPIDER THE CLOWN</h1>
+    <p class="sub">« Ton WhatsApp ne sera plus jamais tranquille. »</p>
+    <p class="lead">Arrogant, imprévisible, nonchalant et complètement décalé. Découvre l’univers de SPIDER THE CLOWN et connecte-le à ton WhatsApp.</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="#connexion">Connecter WhatsApp</a>
+      <a class="btn" href="#fonctionnalites">Découvrir Spider</a>
+    </div>
+    <span class="pill" role="status"><span class="dot" id="status-dot"></span><span id="status-text">Statut du bot…</span></span>
+    <p class="signature">CREATED &amp; OWNED BY YOANN.</p>
+  </div>
+</section>
+
+<section class="section" id="connexion">
+  <div class="bg bg--web" data-photo="web-dark"></div>
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Connexion</span>
+      <h2>Connecte Spider à ton WhatsApp</h2>
+      <p class="lead">Deux méthodes, deux vrais codes WhatsApp générés en direct par le serveur. Aucun faux QR, aucun faux code : si ça s’affiche, c’est du vrai.</p>
+    </div>
+    <div class="glass connect-card reveal">
+      <div id="form-wrap">
+        <form id="connect-form" novalidate>
+          <div class="tabs" role="tablist" aria-label="Méthode de connexion">
+            <button class="tab" type="button" role="tab" id="tab-pairing" data-tab="pairing" aria-selected="true" aria-controls="panel-pairing">Code de jumelage</button>
+            <button class="tab" type="button" role="tab" id="tab-qr" data-tab="qr" aria-selected="false" aria-controls="panel-qr" tabindex="-1">QR code</button>
+          </div>
+          <div id="panel-pairing" role="tabpanel" aria-labelledby="tab-pairing">
+            <div class="field-row">
+              <div><label for="cc">Pays</label><select id="cc" name="cc" autocomplete="tel-country-code"></select></div>
+              <div><label for="phone">Ton numéro WhatsApp</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="90 12 34 56"></div>
+            </div>
+            <p class="hint">Écris ton numéro sans l’indicatif (choisi à gauche). Le 0 du début est géré pour toi.</p>
+          </div>
+          <div id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+            <p>Un QR code tout frais s’affiche ici, à scanner depuis WhatsApp sur ton téléphone. Il se renouvelle tout seul environ toutes les 20 secondes.</p>
+          </div>
+          <div id="access-row" hidden>
+            <label for="access">Code d’accès</label>
+            <input id="access" type="password" autocomplete="off" placeholder="Code donné par YOANN">
+          </div>
+          <label class="check" for="consent">
+            <input type="checkbox" id="consent">
+            <span>Je confirme que ce numéro est <b>le mien</b>. Je comprends que Spider devient un appareil lié à mon compte WhatsApp, que les bots non officiels peuvent amener WhatsApp à restreindre un compte, et que je peux le déconnecter à tout moment depuis ce site ou depuis WhatsApp ▸ Appareils connectés. Les clés de ma session sont conservées, chiffrées, sur le serveur du site et restent techniquement accessibles à l’administrateur du serveur.</span>
+          </label>
+          <button class="btn btn--primary btn--block" id="submit" type="submit">Générer mon code</button>
+          <p class="hint" id="full-note" hidden>Le bot est complet pour le moment. Reviens un peu plus tard.</p>
+        </form>
+      </div>
+      <div class="live" id="live" hidden aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comment">
+  <div class="bg bg--stars" data-photo="stars"></div>
+  <div class="container">
+    <div class="head reveal"><span class="eyebrow">Mode d’emploi</span><h2>Trois étapes, zéro prise de tête</h2></div>
+    <div class="grid">
+      <article class="glass card reveal"><span class="step-num">1</span><h3>Lie ton WhatsApp</h3><p>Génère un code de jumelage (ou un QR code) ci-dessus, puis entre-le dans WhatsApp ▸ Appareils connectés ▸ Associer un appareil.</p></article>
+      <article class="glass card reveal"><span class="step-num">2</span><h3>Ouvre ta discussion avec toi-même</h3><p>Dans WhatsApp, ouvre « Toi-même » (messages à soi-même) et envoie <code>.menu</code>. Spider te répond.</p></article>
+      <article class="glass card reveal"><span class="step-num">3</span><h3>Lâche le clown</h3><p>Lance des commandes, des jeux, des sons. Suis ton bot depuis ton <a href="/dashboard">tableau de bord</a>.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fonctionnalites">
+  <div class="bg bg--forest" data-photo="spider-1,spider-2"></div>
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Fonctionnalités</span>
+      <h2>Spider sait tout faire. Surtout t’embêter.</h2>
+      <p class="lead">Du sérieux (IA, téléchargeurs, protection de groupe) et du grand n’importe quoi (jeux, humeurs, nouchi). Tout ce qui est listé ici existe vraiment dans le bot.</p>
+    </div>
+    <div class="grid" id="features"></div>
+    <div class="counters">
+      <div class="glass counter reveal"><b data-stat="commands">—</b>commandes</div>
+      <div class="glass counter reveal"><b data-stat="games">—</b>jeux</div>
+      <div class="glass counter reveal"><b>24 h/24</b>en ligne, ou presque</div>
+    </div>
+    <p class="center"><a class="btn" href="/commandes">Voir toutes les commandes</a></p>
+  </div>
+</section>
+
+<section class="section" id="apropos">
+  <div class="bg bg--stars" data-photo="web-dew"></div>
+  <div class="container center reveal">
+    <span class="eyebrow">À propos</span>
+    <h2>Le clown qui ne dort jamais</h2>
+    <p class="lead">SPIDER THE CLOWN est un bot WhatsApp qui a du caractère : IA, téléchargeurs, jeux, stickers, protection de groupe… Ce site est son portail officiel : tu y connectes ton WhatsApp, tu suis ton bot et tu retrouves toutes ses commandes.</p>
+    <p class="hint">Projet indépendant, non affilié à WhatsApp ni à Meta.</p>
+  </div>
+</section>
+
+<section class="section" id="owner">
+  <div class="bg bg--moon" data-photo="moon-secondary,branches-night"></div>
+  <div class="container center reveal">
+    <span class="eyebrow">Owner</span>
+    <h2>THE MIND BEHIND SPIDER</h2>
+    <p class="lead">« Derrière chaque légende se cache un créateur. SPIDER THE CLOWN est un projet imaginé et développé sous la direction de YOANN. »</p>
+    <p class="signature">CREATED &amp; OWNED BY YOANN.</p>
+    <p><a class="btn" href="/admin">Accès propriétaire</a></p>
+  </div>
+</section>
+
+<section class="section" id="credits" hidden>
+  <div class="container">
+    <div class="glass card reveal">
+      <h3>Crédits photos</h3>
+      <p class="hint">Les photographies de ce site viennent de Wikimedia Commons et sont utilisées sous leurs licences libres.</p>
+      <ul class="credits" id="credits-list"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer" id="footer"></footer>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

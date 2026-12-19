@@ -1,0 +1,23 @@
+# systemd :  sudo cp scripts/spider.service /etc/systemd/system/spider.service
+#            (édite User et WorkingDirectory)  puis :
+#            sudo systemctl daemon-reload && sudo systemctl enable --now spider
+#            Journaux : journalctl -u spider -f
+[Unit]
+Description=Spider le Clown (bot WhatsApp)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=spider
+WorkingDirectory=/opt/spider-le-clown
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=/usr/bin/node index.js
+# Code 0 (.eteindre) = reste arrêté ; autre code (plantage, .redemarrer, mémoire) = relance
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=25
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

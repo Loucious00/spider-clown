@@ -1,0 +1,27 @@
+// Ordre = ordre d'apparition dans le menu
+import './bot.js';
+import './costume.js';
+import './toile.js';
+import './bouclier.js';
+import './statuts.js';
+import './ia.js';
+import './grappin.js';
+import './anime.js';
+import './stickers.js';
+import './image.js';
+import './audio.js';
+import './jeux.js';
+import './fun.js';
+import './outils.js';
+import './web.js';
+import './meta.js';
+import './alerte.js';
+import './carnet.js';
+import './auto.js';
+import './owner.js';
+import './maj.js';
+import './sante.js';
+import './spider.js';
+import './extras.js';
+import './affinite.js';
+import './stickerpacks.js';

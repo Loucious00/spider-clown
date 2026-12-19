@@ -1,0 +1,30 @@
+# Spider le Clown — site web + robots (Render, Docker)
+FROM node:22-bookworm-slim
+
+ENV NODE_ENV=production \
+    TZ=Europe/Paris \
+    LANG=C.UTF-8 \
+    PORT=10000 \
+    NODE_OPTIONS=--max-old-space-size=100
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg python3 python3-pip git ca-certificates fonts-dejavu-core tini \
+ && pip3 install --no-cache-dir --break-system-packages -U yt-dlp \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
+# Le build échoue ici (au lieu de planter plus tard) si une dépendance du site manque
+RUN node -e "Promise.all([import('mongodb'), import('qrcode')]).then(() => console.log('dépendances du site : ok'))"
+COPY . .
+# Photos libres de Wikimedia Commons (licences vérifiées). Si le réseau échoue, le site garde ses fonds dégradés.
+RUN node scripts/fetch-photos.js || true
+RUN mkdir -p web-data && chown -R node:node /app
+USER node
+
+EXPOSE 10000
+HEALTHCHECK --interval=60s --timeout=10s --start-period=60s CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||10000)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+# tini transmet SIGTERM : arrêt propre (les sessions sont sauvegardées avant de quitter)
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["node", "web/server.js"]

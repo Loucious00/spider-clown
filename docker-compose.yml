@@ -1,0 +1,17 @@
+# Lancer :  docker compose up -d --build
+# Premier jumelage (code à entrer dans WhatsApp) :  docker compose logs -f spider
+# Arrêter vraiment (sans qu'il se relance) :  docker compose stop
+services:
+  spider:
+    build: .
+    container_name: spider-le-clown
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - ./session:/app/session
+      - ./data:/app/data
+      - ./logs:/app/logs
+    stop_grace_period: 20s
+    mem_limit: 800m
