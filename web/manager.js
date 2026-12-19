@@ -129,7 +129,7 @@ export class SessionManager {
     try {
       await fsp.mkdir(s.authDir, { recursive: true });
       await fsp.rm(path.join(s.dir, '.stop'), { force: true });
-      const child = this.fork(this.cfg.botScript, [], { env: this.childEnv(s), cwd: this.cfg.root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
+      const child = this.fork(this.cfg.botScript, [], { env: { ...this.childEnv(s), ...Object.fromEntries(['RELAY_TOKEN', 'RELAY_URL', 'YTDLP_PROXY'].filter((k) => this.envSource[k]).map((k) => [k, this.envSource[k]])) /* RELAY_FORCE */ }, cwd: this.cfg.root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
       s.child = child; s.spawnedAt = Date.now(); s.status = 'connecting';
       pipeLines(child.stdout, (l) => this.botLog(s, l));
       pipeLines(child.stderr, (l) => this.botLog(s, l));
