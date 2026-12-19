@@ -108,6 +108,7 @@ export class SessionManager {
   // ---------- Processus enfant ----------
   childEnv(s) {
     const src = this.envSource, e = {};
+    for (const k of ['RELAY_TOKEN', 'RELAY_URL', 'YTDLP_PROXY']) if (src[k]) e[k] = src[k];
     for (const k of ['PATH', 'HOME', 'TZ', 'LANG', 'LC_ALL', 'NODE_ENV', 'YTDLP_PATH', 'TMPDIR', ...this.cfg.childEnvPass]) if (src[k] !== undefined) e[k] = src[k];
     const waiting = s.state !== 'linked' && s.method === 'pairing' && s.number;
     return {
