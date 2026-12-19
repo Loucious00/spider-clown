@@ -13,6 +13,7 @@ import { loadCommands } from './commands.js';
 import { ID_RE, SessionManager } from './manager.js';
 import { HttpError, RateLimiter, clearCookie, clientIp, cookie, makeToken, normalizeNumber, parseCookies, readToken, redact, safeEqual, validNumber } from './security.js';
 import { createStore } from './store.js';
+import { handleRelay } from './relay.js';
 
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 
@@ -254,7 +255,7 @@ export async function createApp(opts = {}) {
     return serveStatic(req, res, url.pathname);
   }
 
-  const server = http.createServer((req, res) => { handler(req, res).catch((e) => sendError(req, res, e)); });
+  const server = http.createServer((req, res) => { handleRelay(req, res).then((done) => done || handler(req, res)).catch((e) => sendError(req, res, e)); });
   server.keepAliveTimeout = 70000; server.headersTimeout = 71000; server.requestTimeout = 30000;
 
   // ---------- Tâches de fond ----------
